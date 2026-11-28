@@ -26,14 +26,14 @@
       "place": "JAKARTA",
       "region": "ASIA",
       "source": "REUTERS",
-      "text": "Three held over alleged Dian Swastatika share rigging"
+      "text": "Three held over alleged Dian Swastatika rigging"
     },
     {
       "n": 18,
       "place": "CANBERRA",
       "region": "OCEANIA",
       "source": "REUTERS",
-      "text": "Two sanctioned over antisemitic attacks tied to Iran"
+      "text": "Two sanctioned for antisemitic attacks tied to Iran"
     },
     {
       "n": 19,
@@ -82,7 +82,7 @@
       "place": "WASHINGTON",
       "region": "AMERICAS",
       "source": "REUTERS",
-      "text": "Musk pledges yearly SpaceX share to each child"
+      "text": "Musk pledges yearly SpaceX share per child"
     },
     {
       "n": 26,
@@ -110,7 +110,7 @@
       "place": "WASHINGTON",
       "region": "AMERICAS",
       "source": "REUTERS",
-      "text": "US pressed Venezuela, Iraq to consider quitting"
+      "text": "US pressed Venezuela, Iraq on quitting"
     },
     {
       "n": 30,
@@ -145,7 +145,7 @@
       "place": "NEW YORK",
       "region": "AMERICAS",
       "source": "REUTERS",
-      "text": "Nasdaq futures surge 2.47% as Wall Street returns"
+      "text": "Nasdaq futures surge 2.47% as Wall St returns"
     },
     {
       "n": 35,
@@ -159,7 +159,7 @@
       "place": "SHANGHAI",
       "region": "ASIA",
       "source": "REUTERS",
-      "text": "China tech stocks rebound on market-support pledge"
+      "text": "China tech stocks rebound on support pledge"
     },
     {
       "n": 37,
@@ -230,7 +230,7 @@
   "medium": [
     {
       "art": "chart",
-      "body": "Factory profits rose 20.1% in October, fastest in five months.",
+      "body": "Factory profits rose 20.1% in October.",
       "headline": "China factory profits jump 20.1%",
       "lat": 39.9,
       "lon": 116.4,
@@ -243,7 +243,7 @@
     },
     {
       "art": "flag",
-      "body": "$254m of orders shifted to India as wage unrest cost $400m+.",
+      "body": "$254m of orders shifted to India.",
       "headline": "Brands shift $254m of orders out of Bangladesh",
       "lat": 23.81,
       "lon": 90.41,
@@ -254,7 +254,7 @@
     },
     {
       "art": "deal",
-      "body": "Turkey’s ratification is complete; the three meet in Islamabad.",
+      "body": "Turkey’s ratification is complete.",
       "headline": "Erdogan signs Mecca defence pact into law",
       "lat": 39.93,
       "lon": 32.86,
@@ -265,7 +265,7 @@
     },
     {
       "art": "chart",
-      "body": "Core CPI rose to 2.9% in November, a 16-month high.",
+      "body": "Core CPI rose to 2.9%, a 16-month high.",
       "headline": "Tokyo inflation hits 16-month high",
       "lat": 35.68,
       "lon": 139.69,
@@ -276,7 +276,7 @@
     },
     {
       "art": "deal",
-      "body": "Five nations sign a $6bn order for 430+ combat vehicles.",
+      "body": "Five nations order 430+ combat vehicles for $6bn.",
       "headline": "Five nations sign $6bn combat vehicle deal",
       "lat": 59.33,
       "lon": 18.07,
@@ -289,7 +289,7 @@
     },
     {
       "art": "drone",
-      "body": "Russia launched 155 drones overnight; defences downed 110.",
+      "body": "Russia launched 155 drones; defences downed 110.",
       "headline": "155 drones hit Ukraine overnight",
       "lat": 50.45,
       "lon": 30.52,
@@ -302,7 +302,7 @@
     },
     {
       "art": "court",
-      "body": "Ex-governor Okoth Obado jailed 25 years for the 2018 murder.",
+      "body": "Ex-governor Obado jailed 25 years for the 2018 murder.",
       "headline": "Ex-governor jailed 25 years for murder",
       "lat": -1.29,
       "lon": 36.82,
@@ -326,7 +326,7 @@
     },
     {
       "art": "burst",
-      "body": "Armed men killed at least 17 villagers in Plateau state.",
+      "body": "At least 17 villagers killed in Plateau state.",
       "headline": "Gunmen kill 17 villagers in Plateau state",
       "lat": 9.9,
       "lon": 8.9,
@@ -339,7 +339,7 @@
     },
     {
       "art": "flag",
-      "body": "No weapons outside state hands by 30 June 2027, PM vows.",
+      "body": "No weapons outside state hands by 2027, PM vows.",
       "headline": "Iraq PM vows state monopoly on arms by 2027",
       "lat": 33.31,
       "lon": 44.36,
