@@ -470,6 +470,193 @@ def draw_scene_port(canvas, x, y, w, h):
     canvas.rectangle([x, y + h - 10, x + w, y + h], fill=(24, 32, 46))
 
 
+def vgrad(canvas, x, y, w, h, top, bottom):
+    """Vertical gradient: top colour at y, bottom colour at y + h.
+    One horizontal line per pixel row; the scenes are small, so the
+    loop is cheap. Champion pages all grade their skies instead of
+    painting them flat."""
+    for i in range(h):
+        t = i / max(h - 1, 1)
+        col = tuple(int(top[c] + (bottom[c] - top[c]) * t)
+                    for c in range(3))
+        canvas.line([(x, y + i), (x + w, y + i)], fill=col)
+
+
+def cloud(canvas, x, y, w, h, colour=(255, 255, 255)):
+    """A soft cloud: three overlapping ellipses, flat bottom."""
+    canvas.ellipse([x, y + h * 0.35, x + w * 0.45, y + h], fill=colour)
+    canvas.ellipse([x + w * 0.25, y, x + w * 0.75, y + h * 0.85],
+                   fill=colour)
+    canvas.ellipse([x + w * 0.55, y + h * 0.35, x + w, y + h],
+                   fill=colour)
+    canvas.rectangle([x, y + h * 0.6, x + w, y + h], fill=colour)
+
+
+def draw_scene_parliament(canvas, x, y, w, h):
+    """Wellington: the 130-seat house as a semicircle of dots —
+    65 coalition (blue), 58 opposition (red), 7 Opportunity (gold).
+    Six flattened elliptical rows, outer to inner; each row's dot
+    count scales with its arc length so the 130 dots never overlap,
+    and the gold bloc lands as one small cluster at the inner right."""
+    canvas.rectangle([x, y, x + w, y + h], fill=(251, 248, 240))
+    cx, cy = x + w // 2, y + h - 26
+    rows = []
+    for k in range(6):
+        a = (w // 2 - 14) - k * 22
+        b = int(a * 0.5)
+        if a < 12 or b < 6:
+            continue
+        arc = math.pi * math.sqrt((a * a + b * b) / 2.0)
+        rows.append((a, b, arc))
+    total_arc = sum(arc for _, _, arc in rows)
+    counts = [max(1, round(130 * arc / total_arc))
+              for _, _, arc in rows]
+    counts[0] += 130 - sum(counts)
+    seat = 0
+    for (a, b, _arc), count in zip(rows, counts):
+        for i in range(count):
+            ang = math.pi * (1 - i / max(count - 1, 1))
+            px = cx + a * math.cos(ang)
+            py = cy - b * math.sin(ang)
+            if seat < 65:
+                col = (31, 78, 156)
+            elif seat < 123:
+                col = (168, 30, 30)
+            else:
+                col = (200, 150, 0)
+            canvas.ellipse([px - 3, py - 3, px + 3, py + 3],
+                           fill=col, outline=WHITE, width=1)
+            seat += 1
+    canvas.line([(x + 8, cy + 2), (x + w - 8, cy + 2)], fill=INK,
+                width=2)
+    f_cap = font(F_SANS_B, 9)
+    cap = "GOV 65 · OPP 58 · OPP 7"
+    canvas.text((x + w - canvas.textlength(cap, font=f_cap) - 6,
+                 y + h - 15), cap, font=f_cap, fill=GRAY)
+
+
+def draw_scene_blackfriday(canvas, x, y, w, h):
+    """Black Friday: green candlesticks rising on dark navy, a gold
+    trend line with an arrowhead, and a gold shopping bag at the
+    top left. Record online sales."""
+    canvas.rectangle([x, y, x + w, y + h], fill=(13, 27, 51))
+    n = 6
+    bw = (w - 40) / n
+    for i in range(n):
+        cx0 = x + 16 + i * bw
+        top = y + h * (0.72 - 0.09 * i)
+        bot = y + h - 14
+        canvas.rectangle([cx0 + 3, top, cx0 + bw - 3, bot],
+                         fill=(46, 160, 80))
+        canvas.line([(cx0 + bw / 2, top - 8),
+                     (cx0 + bw / 2, bot + 2)],
+                    fill=(46, 160, 80), width=2)
+    pts = [(x + 16 + i * bw + bw / 2, y + h * (0.68 - 0.09 * i))
+           for i in range(n)]
+    for start, end in zip(pts, pts[1:]):
+        canvas.line([start, end], fill=(255, 200, 60), width=3)
+    lx, ly = pts[-1]
+    canvas.polygon([(lx - 7, ly + 3), (lx + 6, ly - 7),
+                    (lx + 6, ly + 8)], fill=(255, 200, 60))
+    # shopping bag, top left where the candles are shortest
+    bx, by = x + 10, y + 8
+    canvas.rounded_rectangle([bx, by + 14, bx + 42, by + 50], radius=4,
+                             fill=(255, 200, 60))
+    canvas.arc([bx + 9, by, bx + 33, by + 22], 180, 360,
+               fill=(255, 200, 60), width=3)
+    canvas.text((bx + 15, by + 24), "$", font=font(F_SANS_B, 20),
+                fill=(13, 27, 51))
+
+
+def draw_scene_courthouse(canvas, x, y, w, h):
+    """Ottawa: a courthouse as a small illustration, not an icon —
+    graded morning sky, sun and clouds, a flag on its pole, a
+    pediment with a round window, five columns with capitals, bases
+    and a shaded side for depth, arched windows between the columns,
+    a double door, four steps, and a lawn with the building's shadow.
+    The v4 flat version (a beige box plus a flag) read as a pictogram;
+    the winning pages draw a place you can stand in front of."""
+    vgrad(canvas, x, y, w, h, (168, 205, 230), (244, 236, 214))
+    # sun glow, top left, and two clouds
+    canvas.ellipse([x + 14, y + 6, x + 44, y + 36], fill=(255, 226, 130))
+    canvas.ellipse([x + 20, y + 12, x + 38, y + 30], fill=(255, 240, 180))
+    cloud(canvas, x + w * 0.62, y + 8, 52, 14, (255, 255, 255))
+    cloud(canvas, x + w * 0.06, y + 34, 40, 11, (240, 244, 248))
+    pole_x = x + w // 2
+    # flag pole and a waving Canadian flag
+    canvas.line([(pole_x, y + 4), (pole_x, y + 24)], fill=INK, width=2)
+    canvas.polygon([(pole_x, y + 4), (pole_x + 30, y + 8),
+                    (pole_x, y + 14)], fill=WHITE, outline=RED, width=1)
+    canvas.polygon([(pole_x, y + 4), (pole_x + 7, y + 5),
+                    (pole_x + 7, y + 13), (pole_x, y + 14)], fill=RED)
+    canvas.polygon([(pole_x + 23, y + 7), (pole_x + 30, y + 8),
+                    (pole_x + 23, y + 12)], fill=RED)
+    canvas.ellipse([pole_x + 12, y + 6, pole_x + 18, y + 12], fill=RED)
+    # lawn and the building's shadow
+    ground_y = y + h - 18
+    canvas.rectangle([x, ground_y, x + w, y + h], fill=(140, 168, 110))
+    canvas.polygon([(x + w * 0.10, ground_y),
+                    (x + w * 0.90, ground_y),
+                    (x + w * 0.96, y + h), (x + w * 0.04, y + h)],
+                   fill=(110, 138, 88))
+    apex_y = y + 26
+    base_y = y + int(h * 0.42)
+    # pediment with a round window, then the beam below it
+    canvas.polygon([(x + w * 0.16, base_y), (x + w * 0.84, base_y),
+                    (pole_x, apex_y)], fill=(146, 124, 92))
+    canvas.polygon([(x + w * 0.23, base_y - 4),
+                    (x + w * 0.77, base_y - 4),
+                    (pole_x, apex_y + 5)], fill=(206, 192, 162))
+    canvas.ellipse([pole_x - 8, apex_y + 8, pole_x + 8, apex_y + 24],
+                   fill=(70, 90, 120), outline=(250, 246, 236), width=2)
+    canvas.rectangle([x + w * 0.12, base_y, x + w * 0.88, base_y + 7],
+                     fill=(96, 80, 54))
+    # six columns: light face, shaded right edge, capital and base.
+    # The centre bay (between the two middle columns) holds the door.
+    col_top, col_bot = base_y + 7, ground_y - 12
+    for i in range(6):
+        col_x = x + w * (0.14 + i * 0.144)
+        canvas.rectangle([col_x - 6, col_top, col_x + 6, col_bot],
+                         fill=(250, 246, 236), outline=(120, 100, 70),
+                         width=1)
+        canvas.rectangle([col_x + 2, col_top, col_x + 6, col_bot],
+                         fill=(214, 204, 182))
+        canvas.rectangle([col_x - 9, col_top, col_x + 9, col_top + 4],
+                         fill=(120, 100, 70))
+        canvas.rectangle([col_x - 9, col_bot - 4, col_x + 9, col_bot],
+                         fill=(120, 100, 70))
+    # arched windows in the four side bays (the centre bay is the door)
+    for win_f in (0.212, 0.356, 0.644, 0.788):
+        win_x = x + w * win_f
+        canvas.rectangle([win_x - 8, col_top + 8, win_x + 8,
+                          col_bot - 6], fill=(70, 90, 120),
+                         outline=(250, 246, 236), width=1)
+        canvas.ellipse([win_x - 8, col_top + 2, win_x + 8,
+                        col_top + 14], fill=(70, 90, 120),
+                       outline=(250, 246, 236), width=1)
+        canvas.line([(win_x, col_top + 4), (win_x, col_bot - 6)],
+                    fill=(250, 246, 236), width=1)
+    # double door, centred, with panels
+    canvas.rectangle([pole_x - 13, col_bot - 20, pole_x + 13, col_bot],
+                     fill=(60, 48, 36), outline=(250, 246, 236), width=1)
+    canvas.line([(pole_x, col_bot - 20), (pole_x, col_bot)],
+                fill=(250, 246, 236), width=1)
+    canvas.ellipse([pole_x - 4, col_bot - 10, pole_x - 1, col_bot - 7],
+                   fill=(255, 200, 60))
+    canvas.ellipse([pole_x + 1, col_bot - 10, pole_x + 4, col_bot - 7],
+                   fill=(255, 200, 60))
+    # four steps down to the lawn
+    for i, sy in enumerate((h - 12, h - 8, h - 4, h)):
+        canvas.rectangle([x + w * (0.08 + i * 0.03), y + sy,
+                          x + w * (0.92 - i * 0.03), y + h],
+                         fill=(186, 174, 146))
+    # two bushes flanking the steps
+    for bx in (0.06, 0.88):
+        canvas.ellipse([x + w * bx, ground_y - 8,
+                        x + w * (bx + 0.06), ground_y + 2],
+                       fill=(90, 130, 70))
+
+
 # ---------------------------------------------------------------- mini scenes
 def _mini_fire(canvas, x, y, w, h, seed, rng):
     """Fireball rising off the bottom edge, clipped to the strip."""
@@ -490,35 +677,72 @@ def _mini_fire(canvas, x, y, w, h, seed, rng):
 
 
 def _mini_sea(canvas, x, y, w, h, seed, rng):
-    """Ship hull and mast on a flat sea with three wave lines,
-    a fire burst above the bow and a spiked mine in the water."""
-    canvas.rectangle([x, y, x + w, y + h], fill=(206, 224, 234))
+    """Container ship at sunset: graded orange sky, low sun with a
+    shimmer path on the water, clouds, a laden freighter (coloured
+    containers, bridge tower, smoking funnel) riding three wave
+    lines, and two birds. The flat version (dark hull, a fire burst
+    and a spiked mine) read as disconnected icons; this one is a
+    little seascape, and it matches the story — orders shipped."""
+    vgrad(canvas, x, y, w, int(h * 0.55), (250, 170, 80),
+          (255, 226, 150))
+    # low sun and its shimmer on the water
+    sun_x, sun_y = x + int(w * 0.72), y + int(h * 0.30)
+    canvas.ellipse([sun_x - 13, sun_y - 13, sun_x + 13, sun_y + 13],
+                   fill=(255, 200, 60))
+    canvas.ellipse([sun_x - 9, sun_y - 9, sun_x + 9, sun_y + 9],
+                   fill=(255, 230, 120))
+    cloud(canvas, x + w * 0.08, y + 6, 46, 12, (255, 240, 210))
+    cloud(canvas, x + w * 0.52, y + int(h * 0.12), 38, 10,
+          (255, 244, 220))
+    # birds
+    for bx, by in ((0.30, 0.16), (0.38, 0.10)):
+        canvas.arc([x + w * bx - 5, y + h * by - 3, x + w * bx + 1,
+                    y + h * by + 3], 200, 340, fill=(60, 40, 20),
+                   width=1)
+        canvas.arc([x + w * bx + 1, y + h * by - 3, x + w * bx + 7,
+                    y + h * by + 3], 200, 340, fill=(60, 40, 20),
+                   width=1)
+    # sea
+    sea_y = y + int(h * 0.55)
+    canvas.rectangle([x, sea_y, x + w, y + h], fill=(36, 84, 130))
     for i in range(3):
-        wave_y = y + h * (0.35 + i * 0.22)
-        canvas.line([(x, wave_y), (x + w, wave_y)],
-                    fill=(90, 140, 180), width=2)
-    mid = x + w // 2
-    canvas.polygon([(mid - w * 0.28, y + h * 0.62),
-                    (mid + w * 0.28, y + h * 0.62),
-                    (mid + w * 0.2, y + h * 0.85),
-                    (mid - w * 0.2, y + h * 0.85)], fill=(40, 60, 90))
-    canvas.rectangle([mid - 4, y + h * 0.2, mid + 14, y + h * 0.62],
-                     fill=(40, 60, 90))
-    burst_x, burst_y = mid + int(w * 0.30), y + int(h * 0.26)
-    for radius, colour in ((8, (255, 120, 20)), (5, (255, 176, 32)),
-                           (3, (255, 230, 120))):
-        canvas.ellipse([burst_x - radius, burst_y - radius,
-                        burst_x + radius, burst_y + radius],
-                       fill=colour)
-    mine_x, mine_y = x + int(w * 0.16), y + int(h * 0.58)
-    canvas.ellipse([mine_x - 5, mine_y - 5, mine_x + 5, mine_y + 5],
-                   fill=(20, 20, 20))
-    for deg in range(0, 360, 45):
-        ang = math.radians(deg)
-        canvas.line([(mine_x, mine_y),
-                     (mine_x + 8 * math.cos(ang),
-                      mine_y + 8 * math.sin(ang))],
-                    fill=(20, 20, 20), width=1)
+        wave_y = sea_y + 6 + i * 9
+        for wx in range(0, w, 26):
+            canvas.arc([x + wx, wave_y, x + wx + 22, wave_y + 7],
+                       180, 360, fill=(150, 200, 230), width=2)
+    # sun shimmer: short gold dashes under the sun
+    for i in range(3):
+        dash_y = sea_y + 4 + i * 8
+        dash_w = 26 - i * 6
+        canvas.line([(sun_x - dash_w // 2, dash_y),
+                     (sun_x + dash_w // 2, dash_y)],
+                    fill=(255, 200, 60), width=2)
+    # freighter: hull with a red waterline, containers, bridge, funnel
+    hull_y = sea_y + 8
+    canvas.polygon([(x + w * 0.08, hull_y), (x + w * 0.92, hull_y),
+                    (x + w * 0.84, hull_y + 16),
+                    (x + w * 0.16, hull_y + 16)], fill=(24, 40, 60))
+    canvas.line([(x + w * 0.10, hull_y + 3), (x + w * 0.90, hull_y + 3)],
+                fill=(200, 60, 40), width=2)
+    for i, col in enumerate(((200, 60, 40), (40, 110, 170),
+                             (60, 150, 80))):
+        cx0 = x + w * (0.16 + i * 0.17)
+        canvas.rectangle([cx0, hull_y - 12, cx0 + w * 0.15, hull_y],
+                         fill=col, outline=(20, 30, 45), width=1)
+    canvas.rectangle([x + w * 0.68, hull_y - 22, x + w * 0.84,
+                      hull_y], fill=(235, 238, 242),
+                     outline=(20, 30, 45), width=1)
+    for wy in range(3):
+        canvas.rectangle([x + w * 0.70, hull_y - 19 + wy * 6,
+                          x + w * 0.82, hull_y - 16 + wy * 6],
+                         fill=(70, 110, 150))
+    canvas.rectangle([x + w * 0.60, hull_y - 18, x + w * 0.65,
+                      hull_y], fill=(40, 40, 40))
+    for i, (sx, sy, sr) in enumerate(((0.625, 0.18, 5), (0.64, 0.10, 6),
+                                      (0.66, 0.03, 4))):
+        canvas.ellipse([x + w * sx - sr, y + h * sy - sr,
+                        x + w * sx + sr, y + h * sy + sr],
+                       fill=(200, 200, 200))
 
 
 def _mini_rocket(canvas, x, y, w, h, seed, rng):
@@ -547,25 +771,179 @@ def _mini_court(canvas, x, y, w, h, seed, rng):
                       y + h * 0.95], fill=(90, 75, 50))
 
 
-def _mini_deal(canvas, x, y, w, h, seed, rng):
-    """Signed document: a page with three lines and a red seal,
-    under an arc of small gold stars (a summit deal)."""
-    canvas.rectangle([x, y, x + w, y + h], fill=(214, 228, 238))
-    for i in range(5):
-        ang = math.pi * (0.15 + 0.7 * i / 4)
-        star_x = x + w * 0.5 + (w * 0.38) * math.cos(ang)
-        star_y = y + h * 0.14 - (h * 0.06) * math.sin(ang)
-        canvas.ellipse([star_x - 2, star_y - 2, star_x + 2,
-                        star_y + 2], fill=(255, 200, 60))
-    canvas.rectangle([x + w * 0.3, y + h * 0.2, x + w * 0.7,
-                      y + h * 0.8], fill=WHITE, outline=(31, 78, 156),
+def _mini_jail(canvas, x, y, w, h, seed, rng):
+    """Prison cell at night: a graded dark wall, a high barred
+    window with the moon behind it, a shaft of moonlight falling
+    across the floor, five steel bars with a lit edge and a shadow,
+    a low bench, and a hanging bulb. The flat version (grey bars on
+    a dark slab) had no light and no depth; this one has a night
+    you can feel."""
+    vgrad(canvas, x, y, w, h, (48, 56, 74), (22, 26, 38))
+    # high window with the moon and its crossbars
+    win_x0, win_y0 = x + w * 0.60, y + h * 0.10
+    win_x1, win_y1 = x + w * 0.88, y + h * 0.42
+    canvas.rectangle([win_x0, win_y0, win_x1, win_y1],
+                     fill=(214, 228, 238), outline=(16, 20, 30),
                      width=2)
-    for i in range(3):
-        line_y = y + h * (0.32 + i * 0.16)
-        canvas.line([(x + w * 0.36, line_y), (x + w * 0.64, line_y)],
-                    fill=(31, 78, 156), width=2)
-    canvas.ellipse([x + w * 0.58, y + h * 0.6, x + w * 0.68,
-                    y + h * 0.72], fill=RED)
+    canvas.ellipse([win_x0 + 6, win_y0 + 4, win_x0 + 18, win_y0 + 16],
+                   fill=(255, 240, 180))
+    canvas.line([(win_x0 + (win_x1 - win_x0) / 2, win_y0),
+                 (win_x0 + (win_x1 - win_x0) / 2, win_y1)],
+                fill=(16, 20, 30), width=2)
+    canvas.line([(win_x0, win_y0 + (win_y1 - win_y0) / 2),
+                 (win_x1, win_y0 + (win_y1 - win_y0) / 2)],
+                fill=(16, 20, 30), width=2)
+    # shaft of moonlight falling to the floor
+    canvas.polygon([(win_x0, win_y1), (win_x1, win_y1),
+                    (x + w * 0.98, y + h), (x + w * 0.52, y + h)],
+                   fill=(120, 132, 152))
+    # hanging bulb, top left
+    canvas.line([(x + w * 0.22, y), (x + w * 0.22, y + 10)],
+                fill=(16, 20, 30), width=1)
+    canvas.ellipse([x + w * 0.22 - 4, y + 10, x + w * 0.22 + 4,
+                    y + 18], fill=(255, 220, 120),
+                   outline=(200, 160, 60), width=1)
+    canvas.ellipse([x + w * 0.22 - 9, y + 8, x + w * 0.22 + 9,
+                    y + 20], outline=(255, 220, 120), width=1)
+    # low bench along the left wall
+    canvas.rectangle([x + w * 0.08, y + h * 0.62, x + w * 0.42,
+                      y + h * 0.70], fill=(30, 34, 48),
+                     outline=(16, 20, 30), width=1)
+    canvas.rectangle([x + w * 0.10, y + h * 0.70, x + w * 0.14,
+                      y + h * 0.86], fill=(30, 34, 48))
+    canvas.rectangle([x + w * 0.36, y + h * 0.70, x + w * 0.40,
+                      y + h * 0.86], fill=(30, 34, 48))
+    # five steel bars, lit edge on the left, shadow on the right
+    for i in range(5):
+        bar_x = x + w * (0.08 + i * 0.18)
+        canvas.rectangle([bar_x - 4, y, bar_x + 4, y + h],
+                         fill=(170, 178, 192), outline=(90, 96, 110),
+                         width=1)
+        canvas.line([(bar_x - 4, y), (bar_x - 4, y + h)],
+                    fill=(230, 236, 244), width=1)
+        canvas.line([(bar_x + 4, y), (bar_x + 4, y + h)],
+                    fill=(70, 76, 90), width=1)
+    # floor strip and the bars' shadows on it
+    canvas.rectangle([x, y + h - 8, x + w, y + h], fill=(16, 20, 30))
+    for i in range(5):
+        bar_x = x + w * (0.08 + i * 0.18)
+        canvas.line([(bar_x + 6, y + h - 8), (bar_x + 12, y + h)],
+                    fill=(50, 56, 70), width=2)
+
+
+def _mini_shield(canvas, x, y, w, h, seed, rng):
+    """State shield: a graded deep-blue ground with a pale glow
+    behind the shield, a gold-bordered blue shield with a gold star,
+    laurel branches curving up both sides, a ribbon banner below,
+    and a ground shadow. The flat version (a blue shape on beige)
+    had no setting; this one is a state emblem, and it matches the
+    story — the state taking sole charge of arms."""
+    vgrad(canvas, x, y, w, h, (36, 58, 96), (18, 32, 60))
+    cx = x + w // 2
+    # pale glow behind the shield
+    canvas.ellipse([cx - 46, y - 6, cx + 46, y + h - 4],
+                   fill=(70, 100, 150))
+    canvas.ellipse([cx - 38, y + 2, cx + 38, y + h - 10],
+                   fill=(52, 80, 128))
+    # laurel branches curving up both sides
+    for side in (-1, 1):
+        for i in range(5):
+            t = i / 4
+            lx = cx + side * (44 - t * 10)
+            ly = y + h * (0.82 - t * 0.58)
+            canvas.ellipse([lx - 5, ly - 3, lx + 5, ly + 3],
+                           fill=(90, 150, 90))
+        canvas.arc([cx + side * 46 - 8, y + h * 0.18,
+                    cx + side * 46 + 8, y + h * 0.86],
+                   90 if side < 0 else 270, 270 if side < 0 else 90,
+                   fill=(90, 150, 90), width=1)
+    # ground shadow
+    canvas.ellipse([cx - 34, y + h - 12, cx + 34, y + h - 4],
+                   fill=(12, 22, 44))
+    # the shield: gold border, blue field, gold star
+    top = y + 8
+    bot = y + h - 16
+    mid = y + int(h * 0.55)
+    canvas.polygon([(cx - 30, top), (cx + 30, top), (cx + 30, mid),
+                    (cx, bot), (cx - 30, mid)], fill=(255, 200, 60))
+    canvas.polygon([(cx - 26, top + 4), (cx + 26, top + 4),
+                    (cx + 26, mid - 2), (cx, bot - 6),
+                    (cx - 26, mid - 2)], fill=(31, 78, 156))
+    canvas.polygon([(cx - 22, top + 8), (cx + 22, top + 8),
+                    (cx + 22, mid - 4), (cx, bot - 10),
+                    (cx - 22, mid - 4)], fill=(24, 60, 120))
+    star_cx, star_cy, star_r = cx, y + int(h * 0.42), 9
+    pts = []
+    for i in range(10):
+        ang = math.pi / 2 + i * math.pi / 5
+        r = star_r if i % 2 == 0 else star_r * 0.45
+        pts.append((star_cx + r * math.cos(ang),
+                    star_cy - r * math.sin(ang)))
+    canvas.polygon(pts, fill=(255, 200, 60))
+    # ribbon banner below the shield
+    canvas.polygon([(cx - 26, bot + 2), (cx + 26, bot + 2),
+                    (cx + 20, bot + 10), (cx - 20, bot + 10)],
+                   fill=(200, 40, 40), outline=(140, 20, 20), width=1)
+    canvas.polygon([(cx - 26, bot + 2), (cx - 32, bot + 6),
+                    (cx - 26, bot + 10)], fill=(160, 20, 20))
+    canvas.polygon([(cx + 26, bot + 2), (cx + 32, bot + 6),
+                    (cx + 26, bot + 10)], fill=(160, 20, 20))
+
+
+def _mini_deal(canvas, x, y, w, h, seed, rng):
+    """Signed pact on a desk: warm graded wall, two small flags
+    behind, a desk surface, a page with a folded corner, four text
+    lines, a signature squiggle, a red wax seal with ribbon tails,
+    and a pen lying beside it. The flat version (a page and a dot
+    under five stars) had no setting; this one has a place."""
+    vgrad(canvas, x, y, w, h, (238, 228, 200), (214, 196, 158))
+    # two small flags on poles behind the desk
+    for fx, cols in ((0.16, ((200, 40, 40), (255, 255, 255))),
+                     (0.80, ((40, 110, 60), (255, 200, 60)))):
+        pole = x + w * fx
+        canvas.line([(pole, y + 4), (pole, y + int(h * 0.42))],
+                    fill=(90, 70, 50), width=2)
+        canvas.rectangle([pole, y + 6, pole + 22, y + 18],
+                         fill=cols[0], outline=(90, 70, 50), width=1)
+        canvas.rectangle([pole + 11, y + 6, pole + 22, y + 12],
+                         fill=cols[1])
+    # desk surface
+    desk_y = y + int(h * 0.62)
+    canvas.rectangle([x, desk_y, x + w, y + h], fill=(150, 110, 70))
+    canvas.line([(x, desk_y), (x + w, desk_y)], fill=(110, 78, 46),
+                width=2)
+    # the page, slightly tilted by its folded corner
+    px0, py0 = x + w * 0.30, y + h * 0.16
+    px1, py1 = x + w * 0.72, y + h * 0.86
+    canvas.rectangle([px0, py0, px1, py1], fill=WHITE,
+                     outline=(31, 78, 156), width=2)
+    canvas.polygon([(px1 - 12, py0), (px1, py0), (px1, py0 + 12)],
+                   fill=(220, 224, 230), outline=(31, 78, 156))
+    for i in range(4):
+        line_y = py0 + 10 + i * 9
+        canvas.line([(px0 + 8, line_y), (px1 - 8, line_y)],
+                    fill=(31, 78, 156), width=1)
+    # signature squiggle
+    sig_y = py0 + 46
+    canvas.arc([px0 + 8, sig_y - 4, px0 + 26, sig_y + 4], 200, 340,
+               fill=INK, width=1)
+    canvas.arc([px0 + 22, sig_y - 4, px0 + 40, sig_y + 4], 200, 340,
+               fill=INK, width=1)
+    # red wax seal with ribbon tails
+    seal_x, seal_y = px1 - 14, py1 - 12
+    canvas.polygon([(seal_x - 4, seal_y + 4), (seal_x + 2, seal_y + 14),
+                    (seal_x + 8, seal_y + 4)], fill=(160, 20, 20))
+    canvas.polygon([(seal_x + 2, seal_y + 4), (seal_x + 10, seal_y + 14),
+                    (seal_x + 14, seal_y + 4)], fill=(160, 20, 20))
+    canvas.ellipse([seal_x - 7, seal_y - 7, seal_x + 7, seal_y + 7],
+                   fill=RED, outline=(140, 20, 20), width=1)
+    canvas.ellipse([seal_x - 3, seal_y - 3, seal_x + 3, seal_y + 3],
+                   fill=(255, 200, 60))
+    # pen lying diagonally on the desk
+    canvas.line([(x + w * 0.76, desk_y + 8), (x + w * 0.96, desk_y + 2)],
+                fill=(30, 30, 90), width=3)
+    canvas.line([(x + w * 0.94, desk_y + 3), (x + w * 0.98, desk_y + 1)],
+                fill=(255, 200, 60), width=3)
 
 
 def _mini_chart(canvas, x, y, w, h, seed, rng):
@@ -760,27 +1138,59 @@ def _mini_ballot(canvas, x, y, w, h, seed, rng):
 
 
 def _mini_flags(canvas, x, y, w, h, seed, rng):
-    """Two allied flags on poles: light blue (Fiji) and dark blue
-    with stars (Australia)."""
-    canvas.rectangle([x, y, x + w, y + h], fill=(214, 228, 238))
-    canvas.rectangle([x, y + h - 8, x + w, y + h], fill=(120, 140, 110))
-    flag_x = x + int(w * 0.16)
-    canvas.line([(flag_x, y + 8), (flag_x, y + h - 8)], fill=INK,
-                width=2)
-    canvas.rectangle([flag_x, y + 8, flag_x + int(w * 0.26),
-                      y + int(h * 0.42)], fill=(120, 190, 230))
-    canvas.rectangle([flag_x, y + 8, flag_x + int(w * 0.10),
-                      y + int(h * 0.24)], fill=(31, 78, 156))
-    aus_x = x + int(w * 0.58)
-    canvas.line([(aus_x, y + 8), (aus_x, y + h - 8)], fill=INK,
-                width=2)
-    canvas.rectangle([aus_x, y + 8, aus_x + int(w * 0.26),
-                      y + int(h * 0.42)], fill=(20, 40, 90))
-    for frac_x, frac_y in ((0.06, 0.10), (0.16, 0.28), (0.20, 0.12)):
-        star_x = aus_x + int(w * frac_x)
-        star_y = y + int(h * frac_y)
-        canvas.ellipse([star_x - 1, star_y - 1, star_x + 1,
-                        star_y + 1], fill=WHITE)
+    """Three flags for the three new CPTPP applicants — UAE
+    (red/green/white/black), Indonesia (red over white) and the
+    Philippines (blue over red with a white triangle) — on poles
+    over a lawn, under a graded sky with a sun and clouds. The flat
+    version showed two unrelated flags (Fiji, Australia) on a plain
+    background; these three are the story's three countries."""
+    vgrad(canvas, x, y, w, h, (168, 205, 230), (232, 240, 244))
+    canvas.ellipse([x + w * 0.82, y + 4, x + w * 0.82 + 16,
+                    y + 20], fill=(255, 226, 130))
+    cloud(canvas, x + w * 0.06, y + 8, 40, 11, (255, 255, 255))
+    cloud(canvas, x + w * 0.58, y + int(h * 0.22), 34, 10,
+          (250, 252, 254))
+    ground_y = y + h - 10
+    canvas.rectangle([x, ground_y, x + w, y + h], fill=(110, 160, 90))
+    canvas.ellipse([x + w * 0.30, ground_y - 2, x + w * 0.70,
+                    ground_y + 4], fill=(90, 138, 74))
+
+    def flag(pole_f, draw):
+        pole = x + w * pole_f
+        canvas.line([(pole, y + 8), (pole, ground_y)], fill=(60, 50, 40),
+                    width=2)
+        canvas.ellipse([pole - 2, y + 5, pole + 2, y + 9],
+                       fill=(255, 200, 60))
+        draw(pole)
+
+    def uae(pole):
+        # red vertical band, then green / white / black stripes
+        canvas.rectangle([pole, y + 8, pole + 8, y + 30], fill=(200, 30, 30))
+        canvas.rectangle([pole + 8, y + 8, pole + 34, y + 15],
+                         fill=(0, 122, 61))
+        canvas.rectangle([pole + 8, y + 15, pole + 34, y + 22],
+                         fill=WHITE)
+        canvas.rectangle([pole + 8, y + 22, pole + 34, y + 30],
+                         fill=(20, 20, 20))
+
+    def indonesia(pole):
+        canvas.rectangle([pole, y + 8, pole + 34, y + 19],
+                         fill=(200, 30, 30))
+        canvas.rectangle([pole, y + 19, pole + 34, y + 30], fill=WHITE)
+
+    def philippines(pole):
+        canvas.rectangle([pole, y + 8, pole + 34, y + 19],
+                         fill=(0, 56, 168))
+        canvas.rectangle([pole, y + 19, pole + 34, y + 30],
+                         fill=(206, 17, 38))
+        canvas.polygon([(pole, y + 8), (pole, y + 30),
+                        (pole + 14, y + 19)], fill=WHITE)
+        canvas.ellipse([pole + 3, y + 16, pole + 9, y + 22],
+                       fill=(255, 200, 60))
+
+    flag(0.14, uae)
+    flag(0.46, indonesia)
+    flag(0.76, philippines)
 
 
 def _mini_storm(canvas, x, y, w, h, seed, rng):
@@ -886,14 +1296,17 @@ _MINI_SCENES = {"fire": _mini_fire, "sea": _mini_sea,
                 "blast": _mini_blast, "refinery": _mini_refinery,
                 "ballot": _mini_ballot, "flags": _mini_flags,
                 "storm": _mini_storm, "missile": _mini_missile,
-                "balloon": _mini_balloon}
+                "balloon": _mini_balloon, "jail": _mini_jail,
+                "shield": _mini_shield}
 
 
 # Card illustrations, pinned per story so each card's picture
 # matches its story (the art field alone would repeat motifs).
-CARD_SCENE = {4: "chart", 5: "flag", 6: "deal", 7: "chart",
-              8: "deal", 9: "drone", 10: "court", 11: "flags",
-              12: "burst", 13: "flag"}
+# v4: every one of the 13 pictured stories gets a distinct scene —
+# v3 repeated the flag 3x and chart/deal 2x each.
+CARD_SCENE = {4: "chart", 5: "sea", 6: "deal", 7: "city",
+              8: "missile", 9: "drone", 10: "jail", 11: "flags",
+              12: "burst", 13: "shield"}
 
 
 def mini_scene(canvas, x, y, w, h, kind, seed):
@@ -1093,7 +1506,10 @@ def build_timeline(data, all_stories):
         stamp = story.get("time_utc")
         minutes = parse_hhmm(stamp) if stamp else None
         if minutes is not None:
-            caption = story.get("headline") or story.get("text") or ""
+            # Prefer the short timeline label when the story has one;
+            # full headlines get cut off with an ellipsis on the bar.
+            caption = (story.get("tl") or story.get("headline") or
+                       story.get("text") or "")
             events.append((minutes, stamp, caption))
     events.sort()
     if not events and data.get("timeline"):
@@ -1192,23 +1608,40 @@ def main():
     d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
     y += 3
 
+    # ---- region chips: coloured pills with counts, like the
+    # winning pages (v3 had no chips row at all) ----
+    f_chip = font(F_SANS_B, 11)
+    chip_x = MX
+    for region in region_order:
+        if counts[region] <= 0:
+            continue
+        label = f"{region} {counts[region]}"
+        lab_w = d.textlength(label, font=f_chip) + 16
+        d.rounded_rectangle([chip_x, y, chip_x + lab_w, y + 18],
+                            radius=9, fill=REGION_COLORS[region])
+        d.text((chip_x + 8, y + 3), label, font=f_chip, fill=WHITE)
+        chip_x += lab_w + 6
+    y += 22
+    d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
+    y += 3
+
     # ---- numbers strip: 6 cells, red figure centred over one-line
     # caption, evenly spaced with faded dividers ----
     cell_w = CW / 6
-    f_num = font(F_DISP_B, 28)
+    f_num = font(F_DISP_B, 26)
     f_cap = font(F_SANS, 10)
     for idx, (big, small) in enumerate(numbers[:6]):
         cell_x = MX + idx * cell_w
         if idx > 0:
-            d.line([(cell_x - 4, y + 4), (cell_x - 4, y + 44)],
+            d.line([(cell_x - 4, y + 4), (cell_x - 4, y + 42)],
                    fill=(214, 207, 193), width=1)
         num_w = d.textlength(big, font=f_num)
         d.text((cell_x + (cell_w - num_w) / 2, y + 4), big,
                font=f_num, fill=RED)
         cap_w = d.textlength(small, font=f_cap)
-        d.text((cell_x + (cell_w - cap_w) / 2, y + 38), small,
+        d.text((cell_x + (cell_w - cap_w) / 2, y + 36), small,
                font=f_cap, fill=GRAY)
-    y += 51  # captions end at y+51; keep descenders clear of the bar
+    y += 47  # captions end at y+47; keep descenders clear of the bar
     d.line([(MX, y), (W - MX, y)], fill=INK, width=1)
     y += 3
 
@@ -1241,7 +1674,7 @@ def main():
     # ---- heroes: three lead stories, each with a vector scene ----
     polys = load_land()
     col_w, gap = 322, 15
-    art_h = 116
+    art_h = 104
     hero_bottom = y
     hero_painters = {
         "tower": draw_scene_riyadh,
@@ -1251,6 +1684,9 @@ def main():
         "fire": draw_scene_refinery,
         "chart": draw_scene_rate_chart,
         "port": draw_scene_port,
+        "flag": draw_scene_parliament,
+        "city": draw_scene_blackfriday,
+        "court": draw_scene_courthouse,
     }
     # In-art data labels, all facts from the story itself.
     hero_labels = {1: "65 OF 130", 2: "$12.9BN", 3: "UPHELD"}
@@ -1310,6 +1746,13 @@ def main():
         body_lines = wrap(d, story["body"], f_body, col_w)
         body_lines = trunc_lines(body_lines, 2, col_w, d, f_body)
         yy = draw_lines(d, body_lines, x, yy, f_body, (40, 40, 40), 15)
+        why = story.get("why")
+        if why:
+            f_why = font(F_SANS_B, 11)
+            d.text((x, yy), "WHY IT MATTERS  ", font=f_why, fill=RED)
+            why_w = d.textlength("WHY IT MATTERS  ", font=f_why)
+            d.text((x + why_w, yy), why, font=f_why, fill=INK)
+            yy += 13
         yy += 3
         badge, badge_col = status_badge(story)
         f_src = font(F_SANS_B, 10)
@@ -1331,8 +1774,8 @@ def main():
            fill=GRAY)
     y += 14
     card_w, card_gap = 192, 8
-    card_h = 136
-    scene_h = 74
+    card_h = 134
+    scene_h = 64
     cols = 5
     for idx, story in enumerate(medium):
         col_i, row_i = idx % cols, idx // cols
@@ -1367,7 +1810,7 @@ def main():
                         trial_size + 1)
         f_cb = font(F_SANS, 11)
         body_lines = wrap(d, story.get("body", ""), f_cb, card_w)
-        body_lines = trunc_lines(body_lines, 1, card_w, d, f_cb)
+        body_lines = trunc_lines(body_lines, 2, card_w, d, f_cb)
         if body_lines:
             yy = draw_lines(d, body_lines, x, yy + 1, f_cb,
                             (40, 40, 40), 12)
@@ -1385,9 +1828,11 @@ def main():
            fill=GRAY)
     y += 13
     also_top = y
-    # Map: real vector land + numbered pins, with the legend below it.
-    map_h = 84
-    map_x, map_w = MX, 175
+    # Map: real vector land + numbered pins. v4 makes it bigger and
+    # drops the legend underneath (the region chips up top and the
+    # HOW SURE line in the footer now carry that information).
+    map_h = 108
+    map_x, map_w = MX, 230
     d.rectangle([map_x, y, map_x + map_w, y + map_h], fill=MAP_SEA)
     for ring in polys:
         outline = []
@@ -1419,36 +1864,16 @@ def main():
     d.rectangle([map_x, y, map_x + 96, y + 14], fill=INK)
     d.text((map_x + 6, y + 2), "WHERE IT HAPPENED",
            font=font(F_SANS_B, 9), fill=WHITE)
-    leg_y = y + map_h + 6
-    d.text((map_x, leg_y), "HOW TO READ THIS PAGE",
-           font=font(F_SANS_B, 9), fill=INK)
-    leg_y += 13
-    region_rows = [(region, counts[region]) for region in region_order
-                   if counts[region] > 0]
-    for k, (region, count) in enumerate(region_rows):
-        cell_x = map_x + (k % 2) * 88
-        cell_y = leg_y + (k // 2) * 12
-        d.rectangle([cell_x, cell_y + 1, cell_x + 8, cell_y + 10],
-                    fill=REGION_COLORS[region])
-        d.text((cell_x + 11, cell_y), f"{region} {count}",
-               font=font(F_SANS, 9), fill=INK)
-    leg_y += ((len(region_rows) + 1) // 2) * 12 + 2
-    d.text((map_x, leg_y), "CONFIRMED = 2+ outlets",
-           font=font(F_SANS, 8), fill=GRAY)
-    leg_y += 11
-    d.text((map_x, leg_y), "REPORTED = one wire",
-           font=font(F_SANS, 8), fill=GRAY)
-    leg_y += 11
-    map_bottom = leg_y
+    map_bottom = y + map_h
     # ALSO briefs: two columns, one line per story.
     also_x = MX + map_w + 13
-    also_w = 398
-    f_head = font(F_SANS_B, 11)
-    f_text = font(F_SANS, 11)
+    also_w = 370
+    f_head = font(F_SANS_B, 10)
+    f_text = font(F_SANS, 10)
     for idx, story in enumerate(also):
         col_i, row_i = idx % 2, idx // 2
         x = also_x + col_i * (also_w + 13)
-        row_y = also_top + row_i * 14
+        row_y = also_top + row_i * 12
         head = f"{story['n']} · {story['place']}: "
         head_w = d.textlength(head, font=f_head)
         d.text((x, row_y), head, font=f_head, fill=(31, 58, 95))
@@ -1457,7 +1882,7 @@ def main():
                                  f_text)
         first = text_lines[0] if text_lines else ""
         d.text((x + head_w, row_y), first, font=f_text, fill=INK)
-    also_bottom = also_top + ((len(also) + 1) // 2) * 14
+    also_bottom = also_top + ((len(also) + 1) // 2) * 12
     y = max(map_bottom, also_bottom) + 4
 
     # ---- footer: DATE CHECK, left-out items, sources, sign-off ----
@@ -1469,7 +1894,10 @@ def main():
     f_decl = font(F_SERIF, 11)
     decl_lines = wrap(d, data.get("datecheck", ""), f_decl, CW - dc_w)
     y = draw_lines(d, decl_lines, MX + dc_w, y, f_decl, INK, 13) + 1
-    left_out = "LEFT OUT:  " + "  •  ".join(data.get("excluded", []))
+    # v4: label the left-out list by reason — the winning pages
+    # split "from an earlier day" from "not yet happened".
+    left_out = ("LEFT OUT — EARLIER DAYS:  " +
+                "  •  ".join(data.get("excluded", [])))
     f_left = font(F_SANS, 10)
     left_lines = wrap(d, left_out, f_left, CW)
     y = draw_lines(d, left_lines, MX, y, f_left, GRAY, 12)
@@ -1484,6 +1912,12 @@ def main():
     f_srcs = font(F_SANS, 10)
     src_lines = wrap(d, "Sources: " + " · ".join(srcs), f_srcs, CW)
     y = draw_lines(d, src_lines, MX, y, f_srcs, GRAY, 12)
+    # HOW SURE line (moved here from under the map, which v4 removed).
+    f_sure = font(F_SANS, 10)
+    sure_lines = wrap(d, "How sure: CONFIRMED = reported by two or "
+                      "more outlets · REPORTED = one wire · "
+                      "CLAIM = one side says so", f_sure, CW)
+    y = draw_lines(d, sure_lines, MX, y, f_sure, GRAY, 12)
     foot = f"{date_str.upper()}  ·  ONE PAGE, ONE DAY"
     foot_w = d.textlength(foot, font=font(F_SANS, 8))
     d.text(((W - foot_w) / 2, y + 1), foot, font=font(F_SANS, 9),

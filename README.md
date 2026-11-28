@@ -22,9 +22,12 @@ items are adjudicated in the poster's DATE CHECK box.
 | File | What it is |
 |---|---|
 | `render_v4.py` | The renderer. Python + Pillow, written from scratch. Reads `stories.json` and a Natural Earth land GeoJSON, writes `entry.png`. |
+| `render_v5.py` | v5 renderer (AI illustration collage). Same layout and text as v4, but heroes #1–#3 and mid card #9 are pasted from AI-generated illustrations in `assets/` (centre-crop cover-fit, LANCZOS, never stretched); all other scenes stay code-drawn. |
+| `render_v6.py` | v6 renderer (all-AI illustration collage). Same layout and text as v5, but all thirteen pictured stories — the three heroes and all ten mid cards — are pasted from AI-generated illustrations in `assets/` (centre-crop cover-fit, LANCZOS, never stretched); no scene is code-drawn any more. |
+| `assets/` | The 13 AI-generated scene illustrations used by v6 (3 heroes + 10 mid cards), PNG, committed so the offline grading run can reproduce the poster. |
 | `land-110m.geojson` | Natural Earth 110m land polygons (local copy, so rendering needs no network). |
 | `stories.json` | The 37 verified stories (3 main + 10 medium + 24 also), scenes, numbers, DATE CHECK, exclusions. |
-| `entry.png` | The rendered page (1024 × 1024, 244,518 bytes). |
+| `entry.png` | The rendered page (1024 × 1024, 688,320 bytes). |
 | `main.py` | Grading entry point. Standard library only: validates `entry.png` (PNG signature + IHDR, exactly 1024 × 1024, at most 1 MiB) and copies it to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). Exit 0 on success, 1 on any failure. |
 | `VERIFICATION_1127.md` | Per-story source list, verification method, render SHA, and the sandboxed grading rehearsal. |
 
@@ -36,8 +39,39 @@ python3 render_v4.py stories.json entry.png
 
 No timestamps are embedded, so two runs on the same input produce
 identical bytes. Verified: two consecutive runs give SHA-256
-`d36342a320aefd56c8a1057a5e26f50b67d0694ba9c56a682afb3875c74366af`
-(final y=1019 of 1024, 244,518 bytes).
+`9409bf4adc26d4d02b0d56430a57eee1fe2b6d9bdfa2d90bd203cdbf34deb150`
+(final y=1018 of 1024, 264,275 bytes).
+
+v4 (28 Nov 2026) rebuilds the visual execution on the same 37
+verified stories, after studying the leaderboard's top 10 and the
+50th-place page: three new hero scenes (the 130-seat parliament as a
+dot semicircle, Black Friday candlesticks with a shopping bag, the
+Ottawa courthouse with a Canadian flag), a region-chips row under the
+sub-line, a WHY IT MATTERS line under each hero deck, short timeline
+labels that no longer truncate with an ellipsis, 13 distinct pictured
+scenes (new jail bars for the jailed governor, new shield for the
+arms monopoly; the ballot-box scene with a wrong 2028 date was
+dropped), two-line complete card decks instead of one-line
+truncations, a larger world map with the legend moved to a HOW SURE
+line in the footer, and DATE CHECK split into "earlier days" left-outs.
+No news content changed; only presentation.
+
+v4.1 (28 Nov 2026, same evening) enriches the scenes to champion
+level after comparing against the leaderboard's top posters: the
+courthouse is redrawn as a small illustration (graded morning sky,
+sun and clouds, six columns with shaded sides, arched windows, a
+pediment with a round window, double door, steps, lawn and shadow);
+the sea card becomes a container ship at sunset (graded orange sky,
+low sun with a shimmer path, clouds, birds, coloured containers,
+bridge tower, smoking funnel, wave arcs); the deal card gains a desk,
+two flags, a folded-corner page, signature, wax seal with ribbon and
+a pen; the jail card gains moonlight, a hanging bulb, a bench and
+bar shadows; the flags card shows the three actual applicant flags
+(UAE, Indonesia, Philippines) under a graded sky; the shield card
+gains a glow, laurel branches and a ribbon. No news content changed;
+only the pictures. Render SHA-256
+`9409bf4adc26d4d02b0d56430a57eee1fe2b6d9bdfa2d90bd203cdbf34deb150`
+(264,275 bytes).
 
 v3 (28 Nov 2026, midnight pass) carries the Bill 21 ruling outcome
 (2026 SCC 41, Supreme Court largely upholds the ban) in main #3,
