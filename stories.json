@@ -79,10 +79,10 @@
     },
     {
       "n": 25,
-      "place": "WASHINGTON",
-      "region": "AMERICAS",
+      "place": "DHAKA",
+      "region": "ASIA",
       "source": "REUTERS",
-      "text": "Musk pledges yearly SpaceX share per child"
+      "text": "Brands shift $254m of orders to India"
     },
     {
       "n": 26,
@@ -93,10 +93,10 @@
     },
     {
       "n": 27,
-      "place": "LONDON",
-      "region": "EUROPE",
-      "source": "TBIJ · ABC",
-      "text": "Talkie website blocked in UK and Australia"
+      "place": "NAIROBI",
+      "region": "AFRICA",
+      "source": "CAPITAL FM · NAIROBI NEWS",
+      "text": "Ex-governor jailed 25 years for 2018 murder"
     },
     {
       "n": 28,
@@ -170,31 +170,45 @@
     }
   ],
   "date": "Friday 27 November 2026",
-  "datecheck": "All stories happened or were first reported Fri 27 Nov 2026. Borderline: Tokyo CPI out Fri JST (wire dated 26 Nov UTC); Bill 21 ruling 09:45 ET, largely upheld; Musk post, Niger attack, Iran call: Thu, reported Fri; Yemen toll is Houthi media's claim; Sudan toll covers 3 days; F-16 is an IRGC claim.",
+  "datecheck": "All stories happened or were first reported Fri 27 Nov 2026. Borderline: Tokyo CPI out Fri JST (wire dated 26 Nov UTC); Bill 21 ruling 09:45 ET, largely upheld; ship strike Thu, announced Fri; Niger attack, Iran call: Thu, reported Fri; Yemen toll is Houthi media's claim; Sudan toll covers 3 days; F-16 is an IRGC claim.",
   "excluded": [
-    "ECB de Cos pick (26 Nov)",
-    "Argentina printing ban (26 Nov)",
+    "ECB pick (26 Nov)",
+    "Argentina print ban (26 Nov)",
     "Kuwait drone kills 2 (26 Nov)",
     "F-16 sale $622m (25 Nov)",
     "Huawei guilty (24 Nov)",
-    "Amnesty Gaza report (25 Nov)",
-    "SpaceX 1m satellites (25 Nov)",
-    "Nvidia chip halt (26 Nov)",
-    "IISS hybrid report (26 Nov)",
+    "Amnesty Gaza (25 Nov)",
+    "SpaceX satellites (25 Nov)",
+    "Nvidia halt (26 Nov)",
+    "IISS report (26 Nov)",
     "Bangkok blast (26 Nov)",
     "US tariffs (25 Nov)",
     "Trump 'pull back' (26 Nov)",
     "Macy's parade (25 Nov)",
-    "Trump Iran claim (26 Nov)"
+    "Trump Iran claim (26 Nov)",
+    "Musk SpaceX (27 Nov)",
+    "Talkie blocked (27 Nov)"
   ],
   "main": [
+    {
+      "n": 1,
+      "place": "GULF OF OMAN",
+      "region": "MIDDLE EAST",
+      "headline": "US says it disabled a blockade runner",
+      "body": "A strike hit the stern of the Pacific Archer, out of Bandar Abbas; its crew is unharmed.",
+      "why": "6th ship disabled since July",
+      "source": "US Central Command · AP · Reuters",
+      "lat": 24.5,
+      "lon": 58.5,
+      "art": "port"
+    },
     {
       "art": "flag",
       "body": "Final count: National 40, ACT 13, NZ First 12 — 65 of 130 seats, one short of a majority.",
       "headline": "NEW ZEALAND COALITION ONE SEAT SHORT",
       "lat": -41.29,
       "lon": 174.78,
-      "n": 1,
+      "n": 2,
       "place": "WELLINGTON",
       "region": "OCEANIA",
       "source": "REUTERS",
@@ -206,51 +220,40 @@
       "headline": "BLACK FRIDAY: $12.9BN ONLINE",
       "lat": 40.71,
       "lon": -74.01,
-      "n": 2,
+      "n": 3,
       "place": "NEW YORK",
       "region": "AMERICAS",
       "source": "ADOBE · UNI GLOBAL UNION",
       "why": "$82.5bn spent since 1 Nov."
-    },
+    }
+  ],
+  "medium": [
     {
       "art": "court",
-      "body": "Top court upheld Quebec’s ban on religious symbols for public servants; one clause fell.",
+      "body": "Quebec's religious-symbols ban stands; one clause fell.",
       "headline": "TOP COURT UPHOLDS QUEBEC'S BILL 21",
       "lat": 45.42,
       "lon": -75.7,
-      "n": 3,
+      "n": 4,
       "place": "OTTAWA",
       "region": "AMERICAS",
       "source": "REUTERS · SCC",
       "time_utc": "14:45",
       "why": "Ends the secularism fight.",
       "tl": "Bill 21 upheld"
-    }
-  ],
-  "medium": [
+    },
     {
       "art": "chart",
       "body": "Factory profits rose 20.1% in October.",
       "headline": "China factory profits jump 20.1%",
       "lat": 39.9,
       "lon": 116.4,
-      "n": 4,
+      "n": 5,
       "place": "BEIJING",
       "region": "ASIA",
       "source": "NBS · REUTERS",
       "time_utc": "02:30",
       "tl": "China factory profits"
-    },
-    {
-      "art": "flag",
-      "body": "$254m of orders shifted to India.",
-      "headline": "Brands shift $254m of orders out of Bangladesh",
-      "lat": 23.81,
-      "lon": 90.41,
-      "n": 5,
-      "place": "DHAKA",
-      "region": "ASIA",
-      "source": "REUTERS"
     },
     {
       "art": "deal",
@@ -301,23 +304,12 @@
       "tl": "155 drones hit Ukraine"
     },
     {
-      "art": "court",
-      "body": "Ex-governor Obado jailed 25 years for the 2018 murder.",
-      "headline": "Ex-governor jailed 25 years for murder",
-      "lat": -1.29,
-      "lon": 36.82,
-      "n": 10,
-      "place": "NAIROBI",
-      "region": "AFRICA",
-      "source": "CAPITAL FM · NAIROBI NEWS"
-    },
-    {
       "art": "flags",
       "body": "Members agreed in Hanoi to start UAE accession talks.",
       "headline": "CPTPP opens door to UAE, Indonesia, Philippines",
       "lat": 21.03,
       "lon": 105.85,
-      "n": 11,
+      "n": 10,
       "place": "HANOI",
       "region": "ASIA",
       "source": "REUTERS",
@@ -330,7 +322,7 @@
       "headline": "Gunmen kill 17 villagers in Plateau state",
       "lat": 9.9,
       "lon": 8.9,
-      "n": 12,
+      "n": 11,
       "place": "PLATEAU STATE",
       "region": "AFRICA",
       "source": "REUTERS",
@@ -343,13 +335,28 @@
       "headline": "Iraq PM vows state monopoly on arms by 2027",
       "lat": 33.31,
       "lon": 44.36,
-      "n": 13,
+      "n": 12,
       "place": "BAGHDAD",
       "region": "MIDDLE EAST",
       "source": "IRAQI MEDIA NETWORK · REUTERS"
+    },
+    {
+      "n": 13,
+      "place": "BERLIN",
+      "region": "EUROPE",
+      "headline": "Germany's parliament backs a €556bn budget",
+      "body": "Passed 317–260, with €210.4bn new borrowing.",
+      "source": "REUTERS · Bundestag",
+      "lat": 52.52,
+      "lon": 13.4,
+      "art": "chart"
     }
   ],
   "numbers": [
+    [
+      "6th",
+      "ship disabled since July"
+    ],
     [
       "65/130",
       "NZ coalition one seat short"
@@ -359,26 +366,22 @@
       "Black Friday online sales"
     ],
     [
+      "€556bn",
+      "Germany's 2027 budget"
+    ],
+    [
       "+20.1%",
       "China factory profits Oct"
     ],
     [
-      "$254m",
-      "orders shifted from Dhaka"
-    ],
-    [
       "2.9%",
       "Tokyo core inflation"
-    ],
-    [
-      "$97.30",
-      "Brent first weekly gain"
     ]
   ],
   "ticker": [
+    "US SAYS IT DISABLED A BLOCKADE RUNNER",
     "NEW ZEALAND COALITION ONE SEAT SHORT",
-    "BLACK FRIDAY: $12.9BN ONLINE",
-    "CANADA'S TOP COURT RULES ON BILL 21"
+    "BLACK FRIDAY: $12.9BN ONLINE"
   ],
   "wires_read": "WIRES READ UP TO 16:00 UTC"
 }

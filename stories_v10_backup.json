@@ -1,0 +1,384 @@
+{
+  "also": [
+    {
+      "n": 14,
+      "place": "GLOBAL",
+      "region": "GLOBAL",
+      "source": "KUCOIN",
+      "text": "Bitcoin holds $60,000 as $7bn of options expire"
+    },
+    {
+      "n": 15,
+      "place": "LONDON",
+      "region": "EUROPE",
+      "source": "REUTERS",
+      "text": "Brent $97.30, first weekly gain in four weeks"
+    },
+    {
+      "n": 16,
+      "place": "SEOUL",
+      "region": "ASIA",
+      "source": "REUTERS",
+      "text": "Six North Koreans sent home by sea; a seventh stays"
+    },
+    {
+      "n": 17,
+      "place": "JAKARTA",
+      "region": "ASIA",
+      "source": "REUTERS",
+      "text": "Three held over alleged Dian Swastatika rigging"
+    },
+    {
+      "n": 18,
+      "place": "CANBERRA",
+      "region": "OCEANIA",
+      "source": "REUTERS",
+      "text": "Two sanctioned for antisemitic attacks tied to Iran"
+    },
+    {
+      "n": 19,
+      "place": "RIGA",
+      "region": "EUROPE",
+      "source": "REUTERS",
+      "text": "Drone breaches Latvian airspace; NATO jets scrambled"
+    },
+    {
+      "n": 20,
+      "place": "LONDON",
+      "region": "EUROPE",
+      "source": "REUTERS",
+      "text": "Cyber incident takes UK benefits services offline"
+    },
+    {
+      "n": 21,
+      "place": "GENEVA",
+      "region": "EUROPE",
+      "source": "REUTERS · UNHCR",
+      "text": "Funding cuts shut 171 of 374 women's safe spaces"
+    },
+    {
+      "n": 22,
+      "place": "ROME",
+      "region": "EUROPE",
+      "source": "REUTERS",
+      "text": "Hunger to worsen in 16 hotspots, FAO and WFP warn"
+    },
+    {
+      "n": 23,
+      "place": "SANAM",
+      "region": "AFRICA",
+      "source": "REUTERS",
+      "text": "Niger says 13 soldiers killed in Sanam attack"
+    },
+    {
+      "n": 24,
+      "place": "DARFUR",
+      "text": "RSF attacks kill 14 in Darfur and Kordofan",
+      "region": "AFRICA",
+      "source": "ANADOLU · YENI SAFAK"
+    },
+    {
+      "n": 25,
+      "place": "WASHINGTON",
+      "region": "AMERICAS",
+      "source": "REUTERS",
+      "text": "Musk pledges yearly SpaceX share per child"
+    },
+    {
+      "n": 26,
+      "place": "SYDNEY",
+      "region": "OCEANIA",
+      "source": "REUTERS",
+      "text": "Patterson files High Court appeal in mushroom case"
+    },
+    {
+      "n": 27,
+      "place": "LONDON",
+      "region": "EUROPE",
+      "source": "TBIJ · ABC",
+      "text": "Talkie website blocked in UK and Australia"
+    },
+    {
+      "n": 28,
+      "place": "NEW YORK",
+      "region": "AMERICAS",
+      "source": "REUTERS · NRF",
+      "text": "Holiday sales seen +4.2% to $1.013tn, NRF says"
+    },
+    {
+      "n": 29,
+      "place": "WASHINGTON",
+      "region": "AMERICAS",
+      "source": "REUTERS",
+      "text": "US pressed Venezuela, Iraq on quitting"
+    },
+    {
+      "n": 30,
+      "place": "WASHINGTON",
+      "region": "AMERICAS",
+      "source": "CNN · USA TODAY",
+      "text": "Storm cuts power to 750,000; flights delayed"
+    },
+    {
+      "n": 31,
+      "place": "TEHRAN",
+      "region": "MIDDLE EAST",
+      "source": "REUTERS",
+      "text": "Iran warns over foreign military presence in Gulf"
+    },
+    {
+      "n": 32,
+      "place": "TAIZ",
+      "text": "Houthi media say Saudi strike kills 11, mostly children",
+      "region": "MIDDLE EAST",
+      "source": "HOUTHI MEDIA · AFP"
+    },
+    {
+      "n": 33,
+      "place": "HENGAM",
+      "text": "IRGC claims air defences drove off US F-16",
+      "region": "MIDDLE EAST",
+      "source": "TASNIM · AL JAZEERA"
+    },
+    {
+      "n": 34,
+      "place": "NEW YORK",
+      "region": "AMERICAS",
+      "source": "REUTERS",
+      "text": "Nasdaq futures surge 2.47% as Wall St returns"
+    },
+    {
+      "n": 35,
+      "place": "NEW YORK",
+      "region": "AMERICAS",
+      "source": "REUTERS",
+      "text": "Dollar set for third monthly gain, up 1.8%"
+    },
+    {
+      "n": 36,
+      "place": "SHANGHAI",
+      "region": "ASIA",
+      "source": "REUTERS",
+      "text": "China tech stocks rebound on support pledge"
+    },
+    {
+      "n": 37,
+      "place": "TOKYO",
+      "region": "ASIA",
+      "source": "REUTERS",
+      "text": "Nikkei up 0.7%, gains 2.7% for the week"
+    }
+  ],
+  "date": "Friday 27 November 2026",
+  "datecheck": "All stories happened or were first reported Fri 27 Nov 2026. Borderline: Tokyo CPI out Fri JST (wire dated 26 Nov UTC); Bill 21 ruling 09:45 ET, largely upheld; Musk post, Niger attack, Iran call: Thu, reported Fri; Yemen toll is Houthi media's claim; Sudan toll covers 3 days; F-16 is an IRGC claim.",
+  "excluded": [
+    "ECB de Cos pick (26 Nov)",
+    "Argentina printing ban (26 Nov)",
+    "Kuwait drone kills 2 (26 Nov)",
+    "F-16 sale $622m (25 Nov)",
+    "Huawei guilty (24 Nov)",
+    "Amnesty Gaza report (25 Nov)",
+    "SpaceX 1m satellites (25 Nov)",
+    "Nvidia chip halt (26 Nov)",
+    "IISS hybrid report (26 Nov)",
+    "Bangkok blast (26 Nov)",
+    "US tariffs (25 Nov)",
+    "Trump 'pull back' (26 Nov)",
+    "Macy's parade (25 Nov)",
+    "Trump Iran claim (26 Nov)"
+  ],
+  "main": [
+    {
+      "art": "flag",
+      "body": "Final count: National 40, ACT 13, NZ First 12 — 65 of 130 seats, one short of a majority.",
+      "headline": "NEW ZEALAND COALITION ONE SEAT SHORT",
+      "lat": -41.29,
+      "lon": 174.78,
+      "n": 1,
+      "place": "WELLINGTON",
+      "region": "OCEANIA",
+      "source": "REUTERS",
+      "why": "Opportunity’s 7 MPs decide it."
+    },
+    {
+      "art": "city",
+      "body": "Adobe sees $12.9bn in US online sales today, up 9.2%; Amazon workers strike in 20+ nations.",
+      "headline": "BLACK FRIDAY: $12.9BN ONLINE",
+      "lat": 40.71,
+      "lon": -74.01,
+      "n": 2,
+      "place": "NEW YORK",
+      "region": "AMERICAS",
+      "source": "ADOBE · UNI GLOBAL UNION",
+      "why": "$82.5bn spent since 1 Nov."
+    },
+    {
+      "art": "court",
+      "body": "Top court upheld Quebec’s ban on religious symbols for public servants; one clause fell.",
+      "headline": "TOP COURT UPHOLDS QUEBEC'S BILL 21",
+      "lat": 45.42,
+      "lon": -75.7,
+      "n": 3,
+      "place": "OTTAWA",
+      "region": "AMERICAS",
+      "source": "REUTERS · SCC",
+      "time_utc": "14:45",
+      "why": "Ends the secularism fight.",
+      "tl": "Bill 21 upheld"
+    }
+  ],
+  "medium": [
+    {
+      "art": "chart",
+      "body": "Factory profits rose 20.1% in October.",
+      "headline": "China factory profits jump 20.1%",
+      "lat": 39.9,
+      "lon": 116.4,
+      "n": 4,
+      "place": "BEIJING",
+      "region": "ASIA",
+      "source": "NBS · REUTERS",
+      "time_utc": "02:30",
+      "tl": "China factory profits"
+    },
+    {
+      "art": "flag",
+      "body": "$254m of orders shifted to India.",
+      "headline": "Brands shift $254m of orders out of Bangladesh",
+      "lat": 23.81,
+      "lon": 90.41,
+      "n": 5,
+      "place": "DHAKA",
+      "region": "ASIA",
+      "source": "REUTERS"
+    },
+    {
+      "art": "deal",
+      "body": "Turkey’s ratification is complete.",
+      "headline": "Erdogan signs Mecca defence pact into law",
+      "lat": 39.93,
+      "lon": 32.86,
+      "n": 6,
+      "place": "ANKARA",
+      "region": "MIDDLE EAST",
+      "source": "REUTERS · AL JAZEERA"
+    },
+    {
+      "art": "chart",
+      "body": "Core CPI rose to 2.9%, a 16-month high.",
+      "headline": "Tokyo inflation hits 16-month high",
+      "lat": 35.68,
+      "lon": 139.69,
+      "n": 7,
+      "place": "TOKYO",
+      "region": "ASIA",
+      "source": "REUTERS"
+    },
+    {
+      "art": "deal",
+      "body": "Five nations order 430+ combat vehicles for $6bn.",
+      "headline": "Five nations sign $6bn combat vehicle deal",
+      "lat": 59.33,
+      "lon": 18.07,
+      "n": 8,
+      "place": "STOCKHOLM",
+      "region": "EUROPE",
+      "source": "REUTERS",
+      "time_utc": "11:00",
+      "tl": "Five nations sign $6bn"
+    },
+    {
+      "art": "drone",
+      "body": "Russia launched 155 drones; defences downed 110.",
+      "headline": "155 drones hit Ukraine overnight",
+      "lat": 50.45,
+      "lon": 30.52,
+      "n": 9,
+      "place": "KYIV",
+      "region": "EUROPE",
+      "source": "UKRINFORM · UKRAINSKA PRAVDA",
+      "time_utc": "06:00",
+      "tl": "155 drones hit Ukraine"
+    },
+    {
+      "art": "court",
+      "body": "Ex-governor Obado jailed 25 years for the 2018 murder.",
+      "headline": "Ex-governor jailed 25 years for murder",
+      "lat": -1.29,
+      "lon": 36.82,
+      "n": 10,
+      "place": "NAIROBI",
+      "region": "AFRICA",
+      "source": "CAPITAL FM · NAIROBI NEWS"
+    },
+    {
+      "art": "flags",
+      "body": "Members agreed in Hanoi to start UAE accession talks.",
+      "headline": "CPTPP opens door to UAE, Indonesia, Philippines",
+      "lat": 21.03,
+      "lon": 105.85,
+      "n": 11,
+      "place": "HANOI",
+      "region": "ASIA",
+      "source": "REUTERS",
+      "time_utc": "09:25",
+      "tl": "CPTPP opens to UAE"
+    },
+    {
+      "art": "burst",
+      "body": "At least 17 villagers killed in Plateau state.",
+      "headline": "Gunmen kill 17 villagers in Plateau state",
+      "lat": 9.9,
+      "lon": 8.9,
+      "n": 12,
+      "place": "PLATEAU STATE",
+      "region": "AFRICA",
+      "source": "REUTERS",
+      "time_utc": "12:15",
+      "tl": "Gunmen kill 17 villagers"
+    },
+    {
+      "art": "flag",
+      "body": "No weapons outside state hands by 2027, PM vows.",
+      "headline": "Iraq PM vows state monopoly on arms by 2027",
+      "lat": 33.31,
+      "lon": 44.36,
+      "n": 13,
+      "place": "BAGHDAD",
+      "region": "MIDDLE EAST",
+      "source": "IRAQI MEDIA NETWORK · REUTERS"
+    }
+  ],
+  "numbers": [
+    [
+      "65/130",
+      "NZ coalition one seat short"
+    ],
+    [
+      "$12.9bn",
+      "Black Friday online sales"
+    ],
+    [
+      "+20.1%",
+      "China factory profits Oct"
+    ],
+    [
+      "$254m",
+      "orders shifted from Dhaka"
+    ],
+    [
+      "2.9%",
+      "Tokyo core inflation"
+    ],
+    [
+      "$97.30",
+      "Brent first weekly gain"
+    ]
+  ],
+  "ticker": [
+    "NEW ZEALAND COALITION ONE SEAT SHORT",
+    "BLACK FRIDAY: $12.9BN ONLINE",
+    "CANADA'S TOP COURT RULES ON BILL 21"
+  ],
+  "wires_read": "WIRES READ UP TO 16:00 UTC"
+}
