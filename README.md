@@ -24,10 +24,11 @@ items are adjudicated in the poster's DATE CHECK box.
 | `render_v4.py` | The renderer. Python + Pillow, written from scratch. Reads `stories.json` and a Natural Earth land GeoJSON, writes `entry.png`. |
 | `render_v5.py` | v5 renderer (AI illustration collage). Same layout and text as v4, but heroes #1–#3 and mid card #9 are pasted from AI-generated illustrations in `assets/` (centre-crop cover-fit, LANCZOS, never stretched); all other scenes stay code-drawn. |
 | `render_v6.py` | v6 renderer (all-AI illustration collage). Same layout and text as v5, but all thirteen pictured stories — the three heroes and all ten mid cards — are pasted from AI-generated illustrations in `assets/` (centre-crop cover-fit, LANCZOS, never stretched); no scene is code-drawn any more. |
-| `assets/` | The 13 AI-generated scene illustrations used by v6 (3 heroes + 10 mid cards), PNG, committed so the offline grading run can reproduce the poster. |
+| `render_v7.py` | v7 renderer (unified flat illustration). Same 37 stories, same layout, but all thirteen pictures are flat-style illustrations in one style (8 new flat pictures replace the mixed realistic/flat ones); mid-card type is one size bigger with looser leading and slightly taller pictures; MORE OF THE DAY and ALSO sit on red / deep-navy bands, the numbers strip has a warm tint, the masthead carries a warm rust accent line, and the ALSO world map is bigger (300×132). |
+| `assets/` | The AI-generated scene illustrations (21 PNG: the 13 used by v6 plus the 8 new flat ones used by v7), committed so the offline grading run can reproduce the poster. |
 | `land-110m.geojson` | Natural Earth 110m land polygons (local copy, so rendering needs no network). |
 | `stories.json` | The 37 verified stories (3 main + 10 medium + 24 also), scenes, numbers, DATE CHECK, exclusions. |
-| `entry.png` | The rendered page (1024 × 1024, 688,320 bytes). |
+| `entry.png` | The rendered page (1024 × 1024, 610,319 bytes, v7). |
 | `main.py` | Grading entry point. Standard library only: validates `entry.png` (PNG signature + IHDR, exactly 1024 × 1024, at most 1 MiB) and copies it to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). Exit 0 on success, 1 on any failure. |
 | `VERIFICATION_1127.md` | Per-story source list, verification method, render SHA, and the sandboxed grading rehearsal. |
 
