@@ -33,7 +33,7 @@
       "place": "CANBERRA",
       "region": "OCEANIA",
       "source": "REUTERS",
-      "text": "Two sanctioned over antisemitic attacks blamed on Iran"
+      "text": "Two sanctioned over antisemitic attacks tied to Iran"
     },
     {
       "n": 19,
@@ -82,7 +82,7 @@
       "place": "WASHINGTON",
       "region": "AMERICAS",
       "source": "REUTERS",
-      "text": "Musk pledges a SpaceX share for every child, yearly"
+      "text": "Musk pledges yearly SpaceX share to each child"
     },
     {
       "n": 26,
@@ -110,14 +110,14 @@
       "place": "WASHINGTON",
       "region": "AMERICAS",
       "source": "REUTERS",
-      "text": "US pressed Venezuela, Iraq to consider quitting OPEC"
+      "text": "US pressed Venezuela, Iraq to consider quitting"
     },
     {
       "n": 30,
       "place": "WASHINGTON",
       "region": "AMERICAS",
       "source": "CNN · USA TODAY",
-      "text": "Storm leaves 750,000 without power; flights delayed"
+      "text": "Storm cuts power to 750,000; flights delayed"
     },
     {
       "n": 31,
@@ -190,29 +190,31 @@
   "main": [
     {
       "art": "flag",
-      "body": "Final count: National 40, ACT 13, NZ First 12 — 65 of 130 seats, one short of a majority. The coalition must win support from the Opportunity Party, which took 7 seats in its first parliament, led by Qiulae Wong.",
+      "body": "Final count: National 40, ACT 13, NZ First 12 — 65 of 130 seats, one short of a majority.",
       "headline": "NEW ZEALAND COALITION ONE SEAT SHORT",
       "lat": -41.29,
       "lon": 174.78,
       "n": 1,
       "place": "WELLINGTON",
       "region": "OCEANIA",
-      "source": "REUTERS"
+      "source": "REUTERS",
+      "why": "Opportunity’s 7 MPs decide it."
     },
     {
       "art": "city",
-      "body": "Adobe forecasts $12.9bn in US online sales today, up 9.2%, with $82.5bn already spent since 1 November. Amazon workers strike and protest in 20+ countries, with ver.di calling walkouts at 11 German sites.",
+      "body": "Adobe sees $12.9bn in US online sales today, up 9.2%; Amazon workers strike in 20+ nations.",
       "headline": "BLACK FRIDAY: $12.9BN ONLINE",
       "lat": 40.71,
       "lon": -74.01,
       "n": 2,
       "place": "NEW YORK",
       "region": "AMERICAS",
-      "source": "ADOBE · UNI GLOBAL UNION"
+      "source": "ADOBE · UNI GLOBAL UNION",
+      "why": "$82.5bn spent since 1 Nov."
     },
     {
       "art": "court",
-      "body": "The Supreme Court upheld Quebec's ban on religious symbols for public servants, ruling the notwithstanding clause was validly used; only the face-covering ban on elected members fell.",
+      "body": "Top court upheld Quebec’s ban on religious symbols for public servants; one clause fell.",
       "headline": "TOP COURT UPHOLDS QUEBEC'S BILL 21",
       "lat": 45.42,
       "lon": -75.7,
@@ -220,13 +222,15 @@
       "place": "OTTAWA",
       "region": "AMERICAS",
       "source": "REUTERS · SCC",
-      "time_utc": "14:45"
+      "time_utc": "14:45",
+      "why": "Ends the secularism fight.",
+      "tl": "Bill 21 upheld"
     }
   ],
   "medium": [
     {
       "art": "chart",
-      "body": "October factory profits rose 20.1%, the fastest in five months, as electronics profits roughly doubled; Jan–Oct profits up 16.0% to ¥6.74tn. Carmakers' profits fell 26%.",
+      "body": "Factory profits rose 20.1% in October, fastest in five months.",
       "headline": "China factory profits jump 20.1%",
       "lat": 39.9,
       "lon": 116.4,
@@ -234,11 +238,12 @@
       "place": "BEIJING",
       "region": "ASIA",
       "source": "NBS · REUTERS",
-      "time_utc": "02:30"
+      "time_utc": "02:30",
+      "tl": "China factory profits"
     },
     {
       "art": "flag",
-      "body": "$254m of orders shifted to India as wage unrest cost $400m+ in lost production. Workers rejected a 36% rise to Tk 17,000 and clashed with police in Gazipur.",
+      "body": "$254m of orders shifted to India as wage unrest cost $400m+.",
       "headline": "Brands shift $254m of orders out of Bangladesh",
       "lat": 23.81,
       "lon": 90.41,
@@ -249,7 +254,7 @@
     },
     {
       "art": "deal",
-      "body": "Turkey's ratification is complete. The Official Gazette published Erdogan's approval on Friday. An attack on one is an attack on all; the three meet in Islamabad this weekend.",
+      "body": "Turkey’s ratification is complete; the three meet in Islamabad.",
       "headline": "Erdogan signs Mecca defence pact into law",
       "lat": 39.93,
       "lon": 32.86,
@@ -260,7 +265,7 @@
     },
     {
       "art": "chart",
-      "body": "Core CPI rose to 2.9% in November, a 16-month high, staying above the Bank of Japan's 2% target for a third month and bolstering the case for a December rate rise.",
+      "body": "Core CPI rose to 2.9% in November, a 16-month high.",
       "headline": "Tokyo inflation hits 16-month high",
       "lat": 35.68,
       "lon": 139.69,
@@ -271,7 +276,7 @@
     },
     {
       "art": "deal",
-      "body": "Stockholm at noon: five nations sign a $6bn order for over 430 CV9035 combat vehicles. Finland takes 160 for €2.8bn; first deliveries early 2029.",
+      "body": "Five nations sign a $6bn order for 430+ combat vehicles.",
       "headline": "Five nations sign $6bn combat vehicle deal",
       "lat": 59.33,
       "lon": 18.07,
@@ -279,11 +284,12 @@
       "place": "STOCKHOLM",
       "region": "EUROPE",
       "source": "REUTERS",
-      "time_utc": "11:00"
+      "time_utc": "11:00",
+      "tl": "Five nations sign $6bn"
     },
     {
       "art": "drone",
-      "body": "Russia launched 155 drones overnight, 83 of them jet-powered Shaheds; air defences downed or suppressed 110 by 08:00, with strikes at 27 locations. The attack began at 18:00 on Thursday.",
+      "body": "Russia launched 155 drones overnight; defences downed 110.",
       "headline": "155 drones hit Ukraine overnight",
       "lat": 50.45,
       "lon": 30.52,
@@ -291,11 +297,12 @@
       "place": "KYIV",
       "region": "EUROPE",
       "source": "UKRINFORM · UKRAINSKA PRAVDA",
-      "time_utc": "06:00"
+      "time_utc": "06:00",
+      "tl": "155 drones hit Ukraine"
     },
     {
       "art": "court",
-      "body": "Former Migori governor Okoth Obado was jailed for 25 years for the 2018 murder of Sharon Otieno, seven months pregnant when killed. Two aides got 25 and 18 years.",
+      "body": "Ex-governor Okoth Obado jailed 25 years for the 2018 murder.",
       "headline": "Ex-governor jailed 25 years for murder",
       "lat": -1.29,
       "lon": 36.82,
@@ -306,7 +313,7 @@
     },
     {
       "art": "flags",
-      "body": "Members agreed in Hanoi to start accession talks with the UAE, Indonesia and the Philippines, Vietnam's deputy trade minister said. Talks to upgrade the pact also advance.",
+      "body": "Members agreed in Hanoi to start UAE accession talks.",
       "headline": "CPTPP opens door to UAE, Indonesia, Philippines",
       "lat": 21.03,
       "lon": 105.85,
@@ -314,11 +321,12 @@
       "place": "HANOI",
       "region": "ASIA",
       "source": "REUTERS",
-      "time_utc": "09:25"
+      "time_utc": "09:25",
+      "tl": "CPTPP opens to UAE"
     },
     {
       "art": "burst",
-      "body": "Armed men killed at least 17 villagers in central Nigeria's Plateau state, police said on Friday, a region scarred by years of violence between rival communities.",
+      "body": "Armed men killed at least 17 villagers in Plateau state.",
       "headline": "Gunmen kill 17 villagers in Plateau state",
       "lat": 9.9,
       "lon": 8.9,
@@ -326,11 +334,12 @@
       "place": "PLATEAU STATE",
       "region": "AFRICA",
       "source": "REUTERS",
-      "time_utc": "12:15"
+      "time_utc": "12:15",
+      "tl": "Gunmen kill 17 villagers"
     },
     {
       "art": "flag",
-      "body": "Prime Minister Ali al-Zaidi said Friday that by 30 June 2027 no weapons will remain outside state hands, with understandings reached with five factions to lay down arms; Trump backed the drive the same day.",
+      "body": "No weapons outside state hands by 30 June 2027, PM vows.",
       "headline": "Iraq PM vows state monopoly on arms by 2027",
       "lat": 33.31,
       "lon": 44.36,
